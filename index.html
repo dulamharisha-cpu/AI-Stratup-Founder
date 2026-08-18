@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI CoFounder | Startup Intelligence</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #050816;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 7%;
+
+            background: rgba(5, 8, 22, 0.95);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+
+            backdrop-filter: blur(15px);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #58a6ff;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #58a6ff;
+        }
+
+        .hero {
+            min-height: 85vh;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 80px 20px;
+
+            background:
+                radial-gradient(circle at top, #172b69 0%, #050816 55%);
+        }
+
+        .badge {
+            color: #60a5fa;
+            border: 1px solid #2563eb;
+            padding: 8px 16px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 75px);
+            line-height: 1.1;
+            max-width: 950px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #58a6ff;
+        }
+
+        .hero p {
+            max-width: 720px;
+            color: #aab4c8;
+            font-size: 19px;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .primary-btn {
+            border: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+
+            background: #2563eb;
+            color: white;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            background: #3b82f6;
+        }
+
+        .secondary-btn {
+            border: 1px solid #334155;
+            background: transparent;
+            color: white;
+
+            padding: 12px 20px;
+            border-radius: 9px;
+
+            transition: 0.3s;
+        }
+
+        .secondary-btn:hover {
+            background: #111827;
+            border-color: #3b82f6;
+        }
+
+        section {
+            padding: 80px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #94a3b8;
+        }
+
+        .card {
+            max-width: 1050px;
+            margin: 0 auto 25px;
+
+            background: rgba(15, 23, 42, 0.82);
+
+            border: 1px solid rgba(255,255,255,0.08);
+
+            border-radius: 16px;
+
+            padding: 30px;
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #60a5fa;
+            margin-top: 25px;
+            margin-bottom: 8px;
+        }
+
+        textarea,
+        input {
+            width: 100%;
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+            border: 1px solid #334155;
+
+            background: #020617;
+
+            color: white;
+
+            outline: none;
+
+            font-size: 15px;
+
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            min-height: 170px;
+            resize: vertical;
+        }
+
+        textarea:focus,
+        input:focus {
+            border-color: #3b82f6;
+        }
+
+        .loading {
+            display: none;
+            margin-top: 20px;
+            color: #60a5fa;
+            font-weight: bold;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .score {
+            font-size: 50px;
+            font-weight: bold;
+            color: #60a5fa;
+            margin: 10px 0;
+        }
+
+        .verdict {
+            display: inline-block;
+
+            padding: 8px 16px;
+
+            border-radius: 25px;
+
+            background: #1e3a8a;
+            color: #93c5fd;
+
+            font-weight: bold;
+
+            margin-bottom: 20px;
+        }
+
+        .result p {
+            color: #d1d5db;
+        }
+
+        .result ul,
+        .result ol {
+            padding-left: 25px;
+            color: #d1d5db;
+        }
+
+        .result li {
+            margin-bottom: 8px;
+        }
+
+        .quick-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature {
+            padding: 25px;
+
+            border: 1px solid #1e293b;
+
+            border-radius: 12px;
+
+            background: rgba(2,6,23,0.6);
+        }
+
+        .feature h3 {
+            margin-top: 0;
+        }
+
+        footer {
+            text-align: center;
+
+            padding: 30px;
+
+            color: #64748b;
+
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .error {
+            color: #fca5a5;
+            background: rgba(127,29,29,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .success {
+            color: #86efac;
+        }
+
+        @media(max-width: 768px) {
+
+            nav {
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .metric-grid,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 75vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        AI<span>CoFounder</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#analysis">Analyze</a></li>
+        <li><a href="#challenge">Challenge</a></li>
+        <li><a href="#experiment">Validate</a></li>
+        <li><a href="#mvp">MVP</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="badge">
+        🚀 AI-Powered Startup Intelligence
+    </div>
+
+    <h1>
+        Build Your Startup With An
+        <span>AI Co-Founder</span>
+    </h1>
+
+    <p>
+        Turn your startup idea into a validated business concept.
+        Analyze the problem, challenge assumptions, discover opportunities,
+        validate demand and build the right MVP.
+    </p>
+
+    <div class="hero-buttons">
+
+        <button
+            class="primary-btn"
+            onclick="scrollToIdea()">
+            Analyze My Idea 🚀
+        </button>
+
+        <button
+            class="secondary-btn"
+            onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">
+            How It Works
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section id="how">
+
+    <div class="section-title">
+
+        <h2>⚡ How AI CoFounder Works</h2>
+
+        <p>
+            From idea → validation → challenge → MVP.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <h3>🧠 01. Analyze</h3>
+            <p>
+                Understand the problem, customer, market,
+                competition and business opportunity.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>⚔️ 02. Challenge</h3>
+            <p>
+                Find dangerous assumptions, risks and reasons
+                why the startup might fail.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>🧪 03. Validate</h3>
+            <p>
+                Create a practical experiment before spending
+                months building the product.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ANALYSIS -->
+
+<section id="analysis">
+
+    <div class="section-title">
+
+        <h2>🧠 AI Co-Founder Analysis</h2>
+
+        <p>
+            Get brutally honest startup feedback before wasting time and money.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>💡 Your Startup Idea</h2>
+
+        <textarea
+            id="startupIdea"
+            placeholder="Example: I want to build an AI platform that helps college students discover internships and prepare personalized applications..."
+        ></textarea>
+
+        <button
+            class="primary-btn"
+            onclick="analyzeIdea()">
+
+            Analyze My Idea 🚀
+
+        </button>
+
+        <div
+            class="loading"
+            id="analysisLoading">
+
+            🤖 AI Co-Founder is analyzing your startup...
+
+        </div>
+
+        <div
+            id="analysisError"
+            class="error"
+            style="display:none;">
+        </div>
+
+    </div>
+
+
+    <div
+        id="analysisResult"
+        class="card result">
+    </div>
+
+
+    <!-- NEXT ACTIONS -->
+
+    <div
+        id="nextActions"
+        class="card result">
+
+        <h2>🎯 What Should I Do Next?</h2>
+
+        <p style="margin-bottom:20px;">
+            Choose your next move.
+        </p>
+
+        <div class="quick-buttons">
+
+            <button
+                class="secondary-btn"
+                onclick="getNextAction('Validate This Idea')">
+
+                🔍 Validate This Idea
+
+            </button>
+
+            <button
+                class="secondary-btn"
+                onclick="getNextAction('Explore The Pivot')">
+
+                🔄 Explore The Pivot
+
+            </button>
+
+            <button
+                class="secondary-btn"
+                onclick="getNextAction('Give Me MVP Plan')">
+
+                🛠️ Give Me MVP Plan
+
+            </button>
+
+            <button
+                class="secondary-btn"
+                onclick="createExperiment()">
+
+                🧪 Create Experiment
+
+            </button>
+
+        </div>
+
+        <div
+            id="nextActionResult"
+            class="result">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CHALLENGE -->
+
+<section id="challenge">
+
+    <div class="section-title">
+
+        <h2>⚔️ Challenge My Idea</h2>
+
+        <p>
+            Your AI co-founder will actively try to break the idea.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <button
+            class="primary-btn"
+            onclick="challengeIdea()">
+
+            Challenge My Idea ⚔️
+
+        </button>
+
+        <div
+            id="challengeResult"
+            class="result">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CHAT -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>🤖 Talk To Your AI Co-Founder</h2>
+
+        <p>
+            Ask difficult questions and get founder-level advice.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <div class="quick-buttons">
+
+            <button
+                class="secondary-btn"
+                onclick="setQuestion('Why should I pivot?')">
+
+                🔄 Why should I pivot?
+
+            </button>
+
+            <button
+                class="secondary-btn"
+                onclick="setQuestion('Who is my target customer?')">
+
+                🎯 Target Customer
+
+            </button>
+
+            <button
+                class="secondary-btn"
+                onclick="setQuestion('What MVP features should I build first?')">
+
+                🛠️ MVP Features
+
+            </button>
+
+            <button
+                class="secondary-btn"
+                onclick="setQuestion('How should I make money?')">
+
+                💰 Revenue Model
+
+            </button>
+
+        </div>
+
+
+        <textarea
+            id="cofounderQuestion"
+            placeholder="Ask your AI co-founder anything...">
+        </textarea>
+
+
+        <button
+            class="primary-btn"
+            onclick="askCoFounder()">
+
+            🧠 Ask My Co-Founder
+
+        </button>
+
+
+        <div
+            id="chatResult"
+            class="result">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EXPERIMENT -->
+
+<section id="experiment">
+
+    <div class="section-title">
+
+        <h2>🧪 Startup Validation Experiment</h2>
+
+        <p>
+            Test the idea before building the complete product.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <button
+            class="primary-btn"
+            onclick="createExperiment()">
+
+            🧪 Create 7-Day Experiment
+
+        </button>
+
+        <div
+            id="experimentResult"
+            class="result">
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>📊 Experiment Results</h2>
+
+        <p style="margin-bottom:20px;">
+            Enter your real-world experiment results.
+        </p>
+
+
+        <div class="metric-grid">
+
+            <input
+                id="interestedUsers"
+                type="number"
+                placeholder="👥 Interested Users">
+
+            <input
+                id="actualTesters"
+                type="number"
+                placeholder="🧪 Actual Testers">
+
+            <input
+                id="averageFeedback"
+                type="number"
+                min="1"
+                max="10"
+                step="0.1"
+                placeholder="⭐ Average Feedback (1–10)">
+
+            <input
+                id="willingToPay"
+                type="number"
+                placeholder="💰 People Willing To Pay">
+
+            <input
+                id="timePerUser"
+                type="number"
+                step="0.1"
+                placeholder="⏱️ Time Per User (minutes)">
+
+        </div>
+
+
+        <button
+            class="primary-btn"
+            onclick="getExperimentDecision()">
+
+            🤖 Get Co-Founder Verdict
+
+        </button>
+
+
+        <div
+            id="decisionResult"
+            class="result">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MVP -->
+
+<section id="mvp">
+
+    <div class="section-title">
+
+        <h2>🛠️ Build Your MVP</h2>
+
+        <p>
+            Generate the smallest useful version of your startup.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <button
+            class="primary-btn"
+            onclick="generateMVP()">
+
+            🛠️ Generate MVP Blueprint
+
+        </button>
+
+
+        <div
+            id="mvpResult"
+            class="result">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>💡 About AI CoFounder</h2>
+
+        <p>
+            AI CoFounder is designed to act like a brutally honest
+            startup partner — not just an idea generator.
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    AI CoFounder © 2026
+
+</footer>
+
+
+<script>
+
+function escapeHTML(text) {
+
+    if (text === null || text === undefined) {
+        return "";
+    }
+
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+function formatText(text) {
+
+    if (!text) {
+        return "No information available.";
+    }
+
+    return escapeHTML(text)
+        .replace(/\n/g, "<br>");
+}
+
+
+function formatList(items) {
+
+    if (!Array.isArray(items) || items.length === 0) {
+        return "<li>No information available.</li>";
+    }
+
+    return items
+        .map(item => `<li>${escapeHTML(item)}</li>`)
+        .join("");
+}
+
+
+function getIdea() {
+
+    return document
+        .getElementById("startupIdea")
+        .value
+        .trim();
+}
+
+
+function scrollToIdea() {
+
+    document
+        .getElementById("analysis")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+    setTimeout(() => {
+        document
+            .getElementById("startupIdea")
+            .focus();
+    }, 500);
+}
+
+
+/* ================= ANALYZE ================= */
+
+async function analyzeIdea() {
+
+    const idea = getIdea();
+
+    const result =
+        document.getElementById("analysisResult");
+
+    const loading =
+        document.getElementById("analysisLoading");
+
+    const errorBox =
+        document.getElementById("analysisError");
+
+
+    if (!idea) {
+
+        alert("Please enter your startup idea first.");
+
+        return;
+    }
+
+
+    loading.style.display = "block";
+    result.style.display = "none";
+    errorBox.style.display = "none";
+
+
+    try {
+
+        const response = await fetch("/analyze", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                idea: idea
+            })
+
+        });
+
+
+        const data = await response.json();
+
+
+        if (!data.success) {
+            throw new Error(
+                data.error || "Analysis failed."
+            );
+        }
+
+
+        const a = data.analysis;
+
+
+        result.innerHTML = `
+
+            <h2>🧠 AI CO-FOUNDER VERDICT</h2>
+
+            <div class="score">
+                ${escapeHTML(a.score)} /100
+            </div>
+
+            <div class="verdict">
+                ${escapeHTML(a.verdict)}
+            </div>
+
+
+            <h3>🎯 The Problem</h3>
+            <p>${formatText(a.problem)}</p>
+
+
+            <h3>👥 Target Customers</h3>
+            <p>${formatText(a.customers)}</p>
+
+
+            <h3>📊 Market Opportunity</h3>
+            <p>${formatText(a.market)}</p>
+
+
+            <h3>🏆 Competitors</h3>
+            <ul>
+                ${formatList(a.competitors)}
+            </ul>
+
+
+            <h3>💡 What Makes It Different?</h3>
+            <p>${formatText(a.difference)}</p>
+
+
+            <h3>⭐ Strong USP</h3>
+            <p>${formatText(a.usp)}</p>
+
+
+            <h3>🛠️ MVP Features</h3>
+            <ul>
+                ${formatList(a.mvp)}
+            </ul>
+
+
+            <h3>💰 Revenue Model</h3>
+            <p>${formatText(a.revenue)}</p>
+
+
+            <h3>⚠️ Main Risks</h3>
+            <ul>
+                ${formatList(a.risks)}
+            </ul>
+
+
+            <h3>🚨 Biggest Reason NOT To Build</h3>
+            <p>
+                ${formatText(a.biggest_reason_not_to_build)}
+            </p>
+
+
+            <h3>🔄 AI Pivot Suggestion</h3>
+            <p>${formatText(a.pivot)}</p>
+
+
+            <h3>📅 30-Day Roadmap</h3>
+            <ol>
+                ${formatList(a.roadmap)}
+            </ol>
+
+        `;
+
+
+        result.style.display = "block";
+
+        document
+            .getElementById("nextActions")
+            .style.display = "block";
+
+
+        result.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+    catch(error) {
+
+        errorBox.innerHTML =
+            "⚠️ " + escapeHTML(error.message);
+
+        errorBox.style.display = "block";
+
+    }
+
+    finally {
+
+        loading.style.display = "none";
+
+    }
+
+}
+
+
+/* ================= CHALLENGE ================= */
+
+async function challengeIdea() {
+
+    const idea = getIdea();
+
+    const result =
+        document.getElementById("challengeResult");
+
+
+    if (!idea) {
+
+        alert("Please analyze a startup idea first.");
+
+        return;
+    }
+
+
+    result.style.display = "block";
+
+    result.innerHTML =
+        "🤖 Your AI Co-Founder is trying to break the idea...";
+
+
+    try {
+
+        const response = await fetch("/challenge", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                idea: idea
+            })
+
+        });
+
+
+        const data = await response.json();
+
+
+        if (!data.success) {
+            throw new Error(data.error);
+        }
+
+
+        const c = data.challenge;
+
+
+        result.innerHTML = `
+
+            <h2>⚔️ Challenge Score</h2>
+
+            <div class="score">
+                ${escapeHTML(c.challenge_score)} /100
+            </div>
+
+
+            <h3>🚨 Biggest Assumption</h3>
+            <p>${formatText(c.biggest_assumption)}</p>
+
+
+            <h3>👥 Why Users May Not Care</h3>
+            <p>${formatText(c.why_users_may_not_care)}</p>
+
+
+            <h3>💰 Why Customers May Not Pay</h3>
+            <p>${formatText(c.why_customers_may_not_pay)}</p>
+
+
+            <h3>🏆 Strongest Competitor Threat</h3>
+            <p>${formatText(c.strongest_competitor_threat)}</p>
+
+
+            <h3>💻 Technical Risk</h3>
+            <p>${formatText(c.technical_risk)}</p>
+
+
+            <h3>📈 Business Risk</h3>
+            <p>${formatText(c.business_risk)}</p>
+
+
+            <h3>🔥 Killer Question</h3>
+            <p>${formatText(c.killer_question)}</p>
+
+
+            <h3>🔧 What I Would Change</h3>
+            <p>${formatText(c.what_i_would_change)}</p>
+
+
+            <h3>💎 Best Opportunity</h3>
+            <p>${formatText(c.best_opportunity)}</p>
+
+
+            <h3>🤝 Final Advice</h3>
+            <p>${formatText(c.final_advice)}</p>
+
+        `;
+
+    }
+
+    catch(error) {
+
+        result.innerHTML =
+            `<div class="error">
+                ❌ ${escapeHTML(error.message)}
+             </div>`;
+
+    }
+
+}
+
+
+/* ================= CHAT ================= */
+
+function setQuestion(question) {
+
+    document
+        .getElementById("cofounderQuestion")
+        .value = question;
+
+}
+
+
+async function askCoFounder() {
+
+    const idea = getIdea();
+
+    const question =
+        document
+            .getElementById("cofounderQuestion")
+            .value
+            .trim();
+
+    const result =
+        document.getElementById("chatResult");
+
+
+    if (!idea) {
+
+        alert("Please enter your startup idea first.");
+
+        return;
+    }
+
+
+    if (!question) {
+
+        alert("Please enter a question.");
+
+        return;
+    }
+
+
+    result.style.display = "block";
+
+    result.innerHTML =
+        "🤖 Your AI Co-Founder is thinking...";
+
+
+    try {
+
+        const response = await fetch(
+            "/cofounder-chat",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    idea: idea,
+                    question: question
+                })
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (!data.success) {
+            throw new Error(data.error);
+        }
+
+
+        result.innerHTML = `
+
+            <h3>🤖 AI Co-Founder</h3>
+
+            <p>
+                ${formatText(data.answer)}
+            </p>
+
+        `;
+
+    }
+
+    catch(error) {
+
+        result.innerHTML =
+            `<div class="error">
+                ❌ ${escapeHTML(error.message)}
+             </div>`;
+
+    }
+
+}
+
+
+/* ================= NEXT ACTION ================= */
+
+async function getNextAction(action) {
+
+    const idea = getIdea();
+
+    const result =
+        document.getElementById("nextActionResult");
+
+
+    if (!idea) {
+
+        alert("Please enter your startup idea first.");
+
+        return;
+    }
+
+
+    result.style.display = "block";
+
+    result.innerHTML =
+        "🤖 Creating your action plan...";
+
+
+    try {
+
+        const response = await fetch(
+            "/next-action",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    idea: idea,
+                    action: action
+                })
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (!data.success) {
+            throw new Error(data.error);
+        }
+
+
+        result.innerHTML = `
+
+            <h3>🎯 ${escapeHTML(action)}</h3>
+
+            <p>
+                ${formatText(data.answer)}
+            </p>
+
+        `;
+
+    }
+
+    catch(error) {
+
+        result.innerHTML =
+            `<div class="error">
+                ❌ ${escapeHTML(error.message)}
+             </div>`;
+
+    }
+
+}
+
+
+/* ================= EXPERIMENT ================= */
+
+async function createExperiment() {
+
+    const idea = getIdea();
+
+    const result =
+        document.getElementById("experimentResult");
+
+
+    if (!idea) {
+
+        alert("Please enter your startup idea first.");
+
+        return;
+    }
+
+
+    result.style.display = "block";
+
+    result.innerHTML =
+        "🧪 Creating your 7-day startup experiment...";
+
+
+    try {
+
+        const response = await fetch(
+            "/experiment",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    idea: idea
+                })
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (!data.success) {
+            throw new Error(data.error);
+        }
+
+
+        const e = data.experiment;
+
+
+        result.innerHTML = `
+
+            <h2>🧪 7-Day Startup Validation Experiment</h2>
+
+
+            <h3>🧠 Hypothesis</h3>
+            <p>${formatText(e.hypothesis)}</p>
+
+
+            <h3>🎯 Target Users</h3>
+            <p>${formatText(e.target_users)}</p>
+
+
+            <h3>⏱️ Duration</h3>
+            <p>${formatText(e.duration)}</p>
+
+
+            <h3>💰 Budget</h3>
+            <p>${formatText(e.budget)}</p>
+
+
+            <h3>📊 Success Metric</h3>
+            <p>${formatText(e.success_metric)}</p>
+
+
+            <h3>🧪 Test Method</h3>
+            <p>${formatText(e.test_method)}</p>
+
+
+            <h3>📅 Day 1</h3>
+            <p>${formatText(e.day1)}</p>
+
+
+            <h3>📅 Day 2</h3>
+            <p>${formatText(e.day2)}</p>
+
+
+            <h3>📅 Day 3</h3>
+            <p>${formatText(e.day3)}</p>
+
+
+            <h3>📅 Days 4–5</h3>
+            <p>${formatText(e.day4_5)}</p>
+
+
+            <h3>📅 Day 6</h3>
+            <p>${formatText(e.day6)}</p>
+
+
+            <h3>📅 Day 7</h3>
+            <p>${formatText(e.day7)}</p>
+
+
+            <h3>🟢 Green Result</h3>
+            <p>${formatText(e.green)}</p>
+
+
+            <h3>🟡 Yellow Result</h3>
+            <p>${formatText(e.yellow)}</p>
+
+
+            <h3>🔴 Red Result</h3>
+            <p>${formatText(e.red)}</p>
+
+        `;
+
+    }
+
+    catch(error) {
+
+        result.innerHTML =
+            `<div class="error">
+                ❌ ${escapeHTML(error.message)}
+             </div>`;
+
+    }
+
+}
+
+
+/* ================= EXPERIMENT DECISION ================= */
+
+async function getExperimentDecision() {
+
+    const idea = getIdea();
+
+    const result =
+        document.getElementById("decisionResult");
+
+
+    if (!idea) {
+
+        alert("Please enter your startup idea first.");
+
+        return;
+    }
+
+
+    const interestedUsers =
+        Number(
+            document.getElementById("interestedUsers").value
+        ) || 0;
+
+
+    const actualTesters =
+        Number(
+            document.getElementById("actualTesters").value
+        ) || 0;
+
+
+    const averageFeedback =
+        Number(
+            document.getElementById("averageFeedback").value
+        ) || 0;
+
+
+    const willingToPay =
+        Number(
+            document.getElementById("willingToPay").value
+        ) || 0;
+
+
+    const timePerUser =
+        Number(
+            document.getElementById("timePerUser").value
+        ) || 0;
+
+
+    result.style.display = "block";
+
+    result.innerHTML =
+        "🤖 Evaluating your experiment results...";
+
+
+    try {
+
+        const response = await fetch(
+            "/experiment-decision",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    idea: idea,
+
+                    interested_users:
+                        interestedUsers,
+
+                    actual_testers:
+                        actualTesters,
+
+                    average_feedback:
+                        averageFeedback,
+
+                    willing_to_pay:
+                        willingToPay,
+
+                    time_per_user:
+                        timePerUser
+
+                })
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (!data.success) {
+            throw new Error(data.error);
+        }
+
+
+        const d = data.decision;
+
+
+        result.innerHTML = `
+
+            <h2>🧠 AI Co-Founder Verdict</h2>
+
+            <div class="score">
+                ${escapeHTML(d.score)} /100
+            </div>
+
+            <div class="verdict">
+                ${escapeHTML(d.decision)}
+            </div>
+
+
+            <h3>📌 Summary</h3>
+
+            <p>
+                ${formatText(d.summary)}
+            </p>
+
+
+            <h3>💪 Strengths</h3>
+
+            <ul>
+                ${formatList(d.strengths)}
+            </ul>
+
+
+            <h3>⚠️ Problems</h3>
+
+            <ul>
+                ${formatList(d.problems)}
+            </ul>
+
+
+            <h3>🚀 Next Steps</h3>
+
+            <ol>
+                ${formatList(d.next_steps)}
+            </ol>
+
+        `;
+
+    }
+
+    catch(error) {
+
+        result.innerHTML =
+            `<div class="error">
+                ❌ ${escapeHTML(error.message)}
+             </div>`;
+
+    }
+
+}
+
+
+/* ================= MVP ================= */
+
+async function generateMVP() {
+
+    const idea = getIdea();
+
+    const result =
+        document.getElementById("mvpResult");
+
+
+    if (!idea) {
+
+        alert("Please enter your startup idea first.");
+
+        return;
+    }
+
+
+    result.style.display = "block";
+
+    result.innerHTML =
+        "🛠️ Designing your MVP...";
+
+
+    try {
+
+        const response = await fetch(
+            "/mvp-blueprint",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    idea: idea
+                })
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (!data.success) {
+            throw new Error(data.error);
+        }
+
+
+        const m = data.mvp;
+
+
+        result.innerHTML = `
+
+            <h2>🛠️ MVP Blueprint</h2>
+
+
+            <h3>🚀 Product</h3>
+            <p>${formatText(m.product)}</p>
+
+
+            <h3>👥 Target User</h3>
+            <p>${formatText(m.target_user)}</p>
+
+
+            <h3>🎯 Problem</h3>
+            <p>${formatText(m.problem)}</p>
+
+
+            <h3>💡 Solution</h3>
+            <p>${formatText(m.solution)}</p>
+
+
+            <h3>✨ Must-Have Features</h3>
+
+            <ul>
+                ${formatList(m.features)}
+            </ul>
+
+
+            <h3>🚫 Don't Build Yet</h3>
+
+            <ul>
+                ${formatList(m.do_not_build)}
+            </ul>
+
+
+            <h3>💻 Recommended Tech Stack</h3>
+
+            <p>
+                <strong>Frontend:</strong>
+                ${formatText(m.tech_stack?.frontend)}
+            </p>
+
+            <p>
+                <strong>Backend:</strong>
+                ${formatText(m.tech_stack?.backend)}
+            </p>
+
+            <p>
+                <strong>AI:</strong>
+                ${formatText(m.tech_stack?.ai)}
+            </p>
+
+            <p>
+                <strong>Database:</strong>
+                ${formatText(m.tech_stack?.database)}
+            </p>
+
+
+            <h3>📅 Build Plan</h3>
+
+            <ol>
+                ${formatList(m.build_plan)}
+            </ol>
+
+
+            <h3>🎯 Success Metric</h3>
+
+            <p>
+                ${formatText(m.success_metric)}
+            </p>
+
+        `;
+
+    }
+
+    catch(error) {
+
+        result.innerHTML =
+            `<div class="error">
+                ❌ ${escapeHTML(error.message)}
+             </div>`;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
